@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1",
+    "name": "Brihadeeswarar Temple",
+    "city": "Thanjavur",
+    "category": "Temples",
+    "description": "Write your own description here.",
+    "imagePath": "assets/images/brihadeeswarar.jpg"
+  },
+  {
+    "id": "2",
+    "name": "Meenakshi Amman Temple",
+    "city": "Madurai",
+    "category": "Temples",
+    "description": "Write your own description here.",
+    "imagePath": "assets/images/meenakshi.jpg"
+  },
+  {
+    "id": "3",
+    "name": "Shore Temple",
+    "city": "Mahabalipuram",
+    "category": "Temples",
+    "description": "Write your own description here.",
+    "imagePath": "assets/images/shore_temple.jpg"
+  }
+]
