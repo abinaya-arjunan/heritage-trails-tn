@@ -22,5 +22,13 @@
     "category": "Temples",
     "description": "Write your own description here.",
     "imagePath": "assets/images/shore_temple.jpg"
+  },
+  {
+    "id": "4",
+    "name": "Sivan Temple",
+    "city": "Virinchipuram",
+    "category": "Temples",
+    "description": "Write your own description here.",
+    "imagePath": "assets/images/shore_temple.jpg"
   }
 ]
