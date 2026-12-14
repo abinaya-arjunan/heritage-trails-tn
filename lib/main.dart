@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'theme/app_theme.dart';
-import 'screens/home_screen.dart';
+import 'screens/splash_screen.dart';
 
 void main() {
   runApp(const HeritageApp());
@@ -15,7 +15,7 @@ Widget build(BuildContext context) {
     title: 'Heritage Trails TN',
     debugShowCheckedModeBanner: false,
     theme: AppTheme.light,
-    home: const HomeScreen(),
+    home: const SplashScreen(),
   );
 }
 }
