@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../models/place.dart';
+import '../providers/favorites_provider.dart';
+import '../widgets/place_image.dart';
 
 class PlaceDetailScreen extends StatelessWidget {
   final Place place;
@@ -8,19 +11,27 @@ class PlaceDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final favorites = context.watch<FavoritesProvider>();
+    final isFav = favorites.isFavorite(place.id);
+
     return Scaffold(
-      appBar: AppBar(title: Text(place.name)),
+      appBar: AppBar(
+        title: Text(place.name),
+        actions: [
+          IconButton(
+            icon: Icon(isFav ? Icons.favorite : Icons.favorite_border),
+            color: Colors.red,
+            onPressed: () => favorites.toggle(place.id),
+          ),
+        ],
+      ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Hero(
               tag: 'place-${place.id}',
-              child: Container(
-                height: 260,
-                width: double.infinity,
-                color: Colors.brown.shade200,
-              ),
+              child: PlaceImage(path: place.imagePath, height: 260),
             ),
             Padding(
               padding: const EdgeInsets.all(16),
