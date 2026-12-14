@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import '../data/place_repository.dart';
 import '../models/place.dart';
-import 'place_detail_screen.dart';
 import '../widgets/place_card.dart';
-import '../widgets/place_image.dart';
+import 'place_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -14,6 +13,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final Future<List<Place>> _placesFuture = PlaceRepository().loadPlaces();
+  String _selectedCategory = 'All';
 
   @override
   Widget build(BuildContext context) {
@@ -29,26 +29,69 @@ class _HomeScreenState extends State<HomeScreen> {
             return Center(child: Text('Error: ${snapshot.error}'));
           }
 
-          final places = snapshot.data!;
+          final allPlaces = snapshot.data!;
 
-          return ListView.builder(
-            padding: const EdgeInsets.all(16),
-            itemCount: places.length,
-           itemBuilder: (context, index) {
-  final place = places[index];
-  return PlaceCard(
-    place: place,
-    index: index,
-    onTap: () {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => PlaceDetailScreen(place: place),
-        ),
-      );
-    },
-  );
-},
+          // 'All' plus each unique category from the data
+          final categories = [
+            'All',
+            ...allPlaces.map((p) => p.category).toSet(),
+          ];
+
+          // Keep only places that match the selected chip
+          final places = _selectedCategory == 'All'
+              ? allPlaces
+              : allPlaces
+                  .where((p) => p.category == _selectedCategory)
+                  .toList();
+
+          return Column(
+            children: [
+              SizedBox(
+                height: 56,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  children: categories.map((category) {
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        label: Text(category),
+                        selected: _selectedCategory == category,
+                        onSelected: (_) {
+                          setState(() {
+                            _selectedCategory = category;
+                          });
+                        },
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ),
+              Expanded(
+                child: ListView.builder(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: places.length,
+                  itemBuilder: (context, index) {
+                    final place = places[index];
+                    return PlaceCard(
+                      key: ValueKey(place.id),
+                      place: place,
+                      index: index,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                PlaceDetailScreen(place: place),
+                          ),
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+            ],
           );
         },
       ),

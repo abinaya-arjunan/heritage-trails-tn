@@ -23,12 +23,21 @@
     "description": "Write your own description here.",
     "imagePath": "assets/images/shore_temple.jpg"
   },
+  
   {
     "id": "4",
-    "name": "Sivan Temple",
-    "city": "Virinchipuram",
-    "category": "Temples",
+    "name": "Gingee Fort",
+    "city": "Villupuram",
+    "category": "Forts",
     "description": "Write your own description here.",
-    "imagePath": "assets/images/shore_temple.jpg"
+    "imagePath": "assets/images/gingee_fort.jpg"
+  },
+  {
+    "id": "5",
+    "name": "Thirumalai Nayak Palace",
+    "city": "Madurai",
+    "category": "Palaces",
+    "description": "Write your own description here.",
+    "imagePath": "assets/images/nayak_palace.jpg"
   }
 ]
