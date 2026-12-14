@@ -4,6 +4,7 @@ import '../models/place.dart';
 import '../widgets/place_card.dart';
 import 'place_detail_screen.dart';
 import 'favorites_screen.dart';
+import 'passport_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,6 +23,15 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
   title: const Text('Heritage Trails TN'),
   actions: [
+    IconButton(
+  icon: const Icon(Icons.approval),
+  onPressed: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const PassportScreen()),
+    );
+  },
+),
     IconButton(
       icon: const Icon(Icons.favorite),
       onPressed: () {

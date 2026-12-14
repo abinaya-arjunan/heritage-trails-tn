@@ -4,17 +4,22 @@ import 'package:provider/provider.dart';
 import 'providers/favorites_provider.dart';
 import 'theme/app_theme.dart';
 import 'screens/splash_screen.dart';
+import 'providers/passport_provider.dart';  
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await Hive.openBox('favorites');
-  runApp(
-    ChangeNotifierProvider(
-      create: (_) => FavoritesProvider(),
-      child: const HeritageApp(),
-    ),
-  );
+  await Hive.openBox('passport');
+ runApp(
+  MultiProvider(
+    providers: [
+      ChangeNotifierProvider(create: (_) => FavoritesProvider()),
+      ChangeNotifierProvider(create: (_) => PassportProvider()),
+    ],
+    child: const HeritageApp(),
+  ),
+);
 }
 
 class HeritageApp extends StatelessWidget {
