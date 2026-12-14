@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import '../data/place_repository.dart';
 import '../models/place.dart';
+import 'place_detail_screen.dart';
+import '../widgets/place_card.dart';
+import '../widgets/place_image.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -31,30 +34,21 @@ class _HomeScreenState extends State<HomeScreen> {
           return ListView.builder(
             padding: const EdgeInsets.all(16),
             itemCount: places.length,
-            itemBuilder: (context, index) {
-              final place = places[index];
-              return Card(
-                margin: const EdgeInsets.only(bottom: 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(height: 160, color: Colors.brown.shade200),
-                    Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(place.name,
-                              style: Theme.of(context).textTheme.titleLarge),
-                          const SizedBox(height: 4),
-                          Text(place.city),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
+           itemBuilder: (context, index) {
+  final place = places[index];
+  return PlaceCard(
+    place: place,
+    index: index,
+    onTap: () {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => PlaceDetailScreen(place: place),
+        ),
+      );
+    },
+  );
+},
           );
         },
       ),
