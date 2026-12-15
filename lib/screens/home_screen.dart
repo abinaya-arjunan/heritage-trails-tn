@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../data/place_repository.dart';
 import '../models/place.dart';
 import '../widgets/place_card.dart';
 import 'place_detail_screen.dart';
 import 'favorites_screen.dart';
 import 'passport_screen.dart';
+import '../theme/app_theme.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -21,28 +23,28 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-  title: const Text('Heritage Trails TN'),
-  actions: [
-    IconButton(
-  icon: const Icon(Icons.approval),
-  onPressed: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const PassportScreen()),
-    );
-  },
-),
-    IconButton(
-      icon: const Icon(Icons.favorite),
-      onPressed: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const FavoritesScreen()),
-        );
-      },
-    ),
-  ],
-),
+        title: const Text('Heritage Trails TN'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.approval),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const PassportScreen()),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.favorite),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const FavoritesScreen()),
+              );
+            },
+          ),
+        ],
+      ),
       body: FutureBuilder<List<Place>>(
         future: _placesFuture,
         builder: (context, snapshot) {
@@ -65,8 +67,8 @@ class _HomeScreenState extends State<HomeScreen> {
           final places = _selectedCategory == 'All'
               ? allPlaces
               : allPlaces
-                  .where((p) => p.category == _selectedCategory)
-                  .toList();
+                    .where((p) => p.category == _selectedCategory)
+                    .toList();
 
           return Column(
             children: [
@@ -74,14 +76,25 @@ class _HomeScreenState extends State<HomeScreen> {
                 height: 56,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
                   children: categories.map((category) {
                     return Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: ChoiceChip(
                         label: Text(category),
                         selected: _selectedCategory == category,
+                        selectedColor: AppTheme.maroon,
+                        backgroundColor: Colors.white,
+                        labelStyle: TextStyle(
+                          color: _selectedCategory == category
+                              ? AppTheme.cream
+                              : AppTheme.maroon,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        checkmarkColor: AppTheme.cream,
                         onSelected: (_) {
                           setState(() {
                             _selectedCategory = category;
