@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../models/place.dart';
 import 'place_image.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class PlaceCard extends StatelessWidget {
   final Place place;
@@ -49,11 +50,11 @@ class PlaceCard extends StatelessWidget {
                   children: [
                     Text(
                       place.name,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: GoogleFonts.cinzel(
+  color: Colors.white,
+  fontSize: 20,
+  fontWeight: FontWeight.bold,
+),
                     ),
                     const SizedBox(height: 4),
                     Text(

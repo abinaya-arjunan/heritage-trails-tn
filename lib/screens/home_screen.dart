@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../data/place_repository.dart';
 import '../models/place.dart';
 import '../widgets/place_card.dart';
