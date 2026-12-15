@@ -7,6 +7,8 @@ import 'place_detail_screen.dart';
 import 'favorites_screen.dart';
 import 'passport_screen.dart';
 import '../theme/app_theme.dart';
+import '../widgets/shimmer_list.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -49,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
         future: _placesFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
+            return const ShimmerList();
           }
           if (snapshot.hasError) {
             return Center(child: Text('Error: ${snapshot.error}'));
@@ -72,6 +74,25 @@ class _HomeScreenState extends State<HomeScreen> {
 
           return Column(
             children: [
+              Padding(
+  padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        'Discover Tamil Nadu',
+        style: Theme.of(context).textTheme.headlineSmall,
+      ),
+      const SizedBox(height: 4),
+      const Text(
+        'Temples, forts and palaces of the Tamil land',
+        style: TextStyle(color: Colors.black54),
+      ),
+      const SizedBox(height: 10),
+      Container(width: 60, height: 3, color: AppTheme.gold),
+    ],
+  ).animate().fadeIn(duration: 600.ms).slideX(begin: -0.1, end: 0),
+),
               SizedBox(
                 height: 56,
                 child: ListView(
