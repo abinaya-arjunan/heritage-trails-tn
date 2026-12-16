@@ -1,0 +1,5 @@
+| brihadeeswarar.jpg | Brihadeeswarar Temple | Vengolis | https://commons.wikimedia.org/wiki/File:Brihadeeswarar_Temple_3624.jpg | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| meenakshi.jpg | Meenakshi Amman Temple | Ssriraman | https://commons.wikimedia.org/wiki/File:FILE_NAME | Public domain (PD-self) |
+| shore_temple.jpg | Shore Temple | Premkrishnankb84 | https://commons.wikimedia.org/wiki/File:Mahabalipuram_shore_temple_by_Prem.jpg | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| gingee_fort.jpg | Gingee Fort | Sindhuja0505 | https://commons.wikimedia.org/wiki/File:Gingee_Krishnagiri_Fort_13.jpg | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| nayak_palace.jpg | Thirumalai Nayak Palace | Thomas and William Daniell (1797 aquatint print, "Part of the Palace, Madura") | PASTE_PAGE_URL | Public domain |
