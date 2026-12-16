@@ -1,18 +1,11 @@
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'map_screen.dart';
 import '../data/place_repository.dart';
 import '../models/place.dart';
-import '../widgets/place_card.dart';
-import 'place_detail_screen.dart';
-import 'favorites_screen.dart';
-import 'passport_screen.dart';
 import '../theme/app_theme.dart';
+import '../widgets/place_card.dart';
 import '../widgets/shimmer_list.dart';
-
-import 'package:flutter_animate/flutter_animate.dart';
-
-import 'quiz_screen.dart';
+import 'place_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -28,47 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Heritage Trails TN'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.map),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const MapScreen()),
-              );
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.quiz),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const QuizScreen()),
-              );
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.approval),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const PassportScreen()),
-              );
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.favorite),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const FavoritesScreen()),
-              );
-            },
-          ),
-        ],
-      ),
+      appBar: AppBar(title: const Text('Heritage Trails TN')),
       body: FutureBuilder<List<Place>>(
         future: _placesFuture,
         builder: (context, snapshot) {
@@ -80,57 +33,36 @@ class _HomeScreenState extends State<HomeScreen> {
           }
 
           final allPlaces = snapshot.data!;
-
-          // 'All' plus each unique category from the data
           final categories = [
             'All',
             ...allPlaces.map((p) => p.category).toSet(),
           ];
-
-          // Keep only places that match the selected chip
           final places = _selectedCategory == 'All'
               ? allPlaces
-              : allPlaces
-                    .where((p) => p.category == _selectedCategory)
-                    .toList();
+              : allPlaces.where((p) => p.category == _selectedCategory).toList();
 
           return Column(
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
-                child:
-                    Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Discover Tamil Nadu',
-                              style: Theme.of(context).textTheme.headlineSmall,
-                            ),
-                            const SizedBox(height: 4),
-                            const Text(
-                              'Temples, forts and palaces of the Tamil land',
-                              style: TextStyle(color: Colors.black54),
-                            ),
-                            const SizedBox(height: 10),
-                            Container(
-                              width: 60,
-                              height: 3,
-                              color: AppTheme.gold,
-                            ),
-                          ],
-                        )
-                        .animate()
-                        .fadeIn(duration: 600.ms)
-                        .slideX(begin: -0.1, end: 0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Discover Tamil Nadu',
+                        style: Theme.of(context).textTheme.headlineSmall),
+                    const SizedBox(height: 4),
+                    const Text('Temples, forts and palaces of the Tamil land',
+                        style: TextStyle(color: Colors.black54)),
+                    const SizedBox(height: 10),
+                    Container(width: 60, height: 3, color: AppTheme.gold),
+                  ],
+                ).animate().fadeIn(duration: 600.ms).slideX(begin: -0.1, end: 0),
               ),
               SizedBox(
                 height: 56,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   children: categories.map((category) {
                     return Padding(
                       padding: const EdgeInsets.only(right: 8),
@@ -147,9 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         checkmarkColor: AppTheme.cream,
                         onSelected: (_) {
-                          setState(() {
-                            _selectedCategory = category;
-                          });
+                          setState(() => _selectedCategory = category);
                         },
                       ),
                     );
@@ -170,8 +100,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) =>
-                                PlaceDetailScreen(place: place),
+                            builder: (context) => PlaceDetailScreen(place: place),
                           ),
                         );
                       },
