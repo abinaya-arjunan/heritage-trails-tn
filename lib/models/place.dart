@@ -5,6 +5,8 @@ class Place {
   final String category;
   final String description;
   final String imagePath;
+  final double lat;
+  final double lng;
 
   const Place({
     required this.id,
@@ -13,6 +15,8 @@ class Place {
     required this.category,
     required this.description,
     required this.imagePath,
+    required this.lat,
+    required this.lng,
   });
 
   factory Place.fromJson(Map<String, dynamic> json) {
@@ -23,6 +27,8 @@ class Place {
       category: json['category'] as String,
       description: json['description'] as String,
       imagePath: json['imagePath'] as String,
+      lat: (json['lat'] as num).toDouble(),
+      lng: (json['lng'] as num).toDouble(),
     );
   }
 }

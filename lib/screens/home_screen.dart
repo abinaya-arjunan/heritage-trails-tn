@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'map_screen.dart';
 import '../data/place_repository.dart';
 import '../models/place.dart';
 import '../widgets/place_card.dart';
@@ -30,6 +31,15 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Heritage Trails TN'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.map),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const MapScreen()),
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.quiz),
             onPressed: () {

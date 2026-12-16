@@ -5,7 +5,9 @@
     "city": "Thanjavur",
     "category": "Temples",
     "description": "Write your own description here.",
-    "imagePath": "assets/images/brihadeeswarar.jpg"
+    "imagePath": "assets/images/brihadeeswarar.jpg",
+    "lat": 10.7828,
+    "lng": 79.1318
   },
   {
     "id": "2",
@@ -13,7 +15,9 @@
     "city": "Madurai",
     "category": "Temples",
     "description": "Write your own description here.",
-    "imagePath": "assets/images/meenakshi.jpg"
+    "imagePath": "assets/images/meenakshi.jpg",
+    "lat": 9.9195,
+    "lng": 78.1193
   },
   {
     "id": "3",
@@ -21,16 +25,19 @@
     "city": "Mahabalipuram",
     "category": "Temples",
     "description": "Write your own description here.",
-    "imagePath": "assets/images/shore_temple.jpg"
+    "imagePath": "assets/images/shore_temple.jpg",
+    "lat": 12.6165,
+    "lng": 80.1993
   },
-  
   {
     "id": "4",
     "name": "Gingee Fort",
     "city": "Villupuram",
     "category": "Forts",
     "description": "Write your own description here.",
-    "imagePath": "assets/images/gingee_fort.jpg"
+    "imagePath": "assets/images/gingee_fort.jpg",
+    "lat": 12.2517,
+    "lng": 79.4177
   },
   {
     "id": "5",
@@ -38,6 +45,8 @@
     "city": "Madurai",
     "category": "Palaces",
     "description": "Write your own description here.",
-    "imagePath": "assets/images/nayak_palace.jpg"
+    "imagePath": "assets/images/nayak_palace.jpg",
+    "lat": 9.9158,
+    "lng": 78.1239
   }
 ]
